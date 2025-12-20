@@ -10,7 +10,14 @@ redirect_from:
 
 I am a Computer Science PhD student at the University of Waterloo, member of the [Vector Institute](https://vectorinstitute.ai/), supervised by Professor [Pascal Poupart](https://cs.uwaterloo.ca/~ppoupart/). My research interest are broadly in alignment and post-training of LLMs with a focus on reliable and efficient machine learning algorithms. 
 
-Previously I was a Senior Research Engineer at Huawei Noah's Ark Lab where I worked on Language Modeling, Machine Translation, Adversarial Algorithms and Model Compression. I completed my Master's degree at McGill, working on semi-supervised learning, under the supervision of Professor [Yannis Psaromiligkos](https://psaromiligkos.gitlab.io/) and Professor [Roussos Dimitrakopoulos](https://www.mcgill.ca/mining/people-0/faculty/roussos-dimitrakopoulos). I was also had the privelege to work with Professor [Luc Devroye](http://luc.devroye.org/) and we looked at some theoretical properties of deep neural networks. 
+My work is organized around the following three directions:
+
+* **Post-training and alignment**: Developing efficient, theoretically grounded methods—especially inference-time approaches—for steering model behavior without costly retraining or dependence on frontier-scale
+compute.
+* **Reasoning and agentic capabilities**: Enhancing models’ ability to plan, verify their outputs, and generalize compositionally, enabling reliable reasoning even in compute-constrained or real-world settings.
+* **Efficient Deep Learning**: Design compute and sample efficient deep learning architectures that are modular and achieve strong performance through structural efficiency rather than parameter scaling.
+
+Previously I was a Senior Research Engineer at Huawei Noah's Ark Lab where I worked on Language Modeling, Machine Translation, Adversarial Algorithms and Model Compression. I completed my Master's degree at McGill, working on semi-supervised learning, under the supervision of Professor [Yannis Psaromiligkos](https://psaromiligkos.gitlab.io/) and Professor [Roussos Dimitrakopoulos](https://www.mcgill.ca/mining/people-0/faculty/roussos-dimitrakopoulos). I also had the privelege to work with Professor [Luc Devroye](http://luc.devroye.org/) and we looked at some theoretical properties of deep neural networks. 
 
 ## News
 
