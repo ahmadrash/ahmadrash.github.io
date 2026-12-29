@@ -2,7 +2,7 @@
   <h2 id="honours-heading">Honours and awards</h2>
   <ul class="honours-list">
     {% for h in site.data.honours %}
-    <li><strong>{% if h.url %}<a href="{{ h.url }}">{{ h.name }}</a>{% else %}{{ h.name }}{% endif %}</strong>{% if h.detail or h.dates %}<span class="honour-sep" aria-hidden="true"> · </span><span class="honour-detail">{{ h.detail | markdownify | remove: '<p>' | remove: '</p>' | strip }}{% if h.detail and h.dates %}, {% endif %}{{ h.dates }}</span>{% endif %}</li>
+    <li><strong>{% if h.url %}<a href="{{ h.url }}">{{ h.name }}</a>{% else %}{{ h.name }}{% endif %}</strong>{% if h.detail or h.dates %} <span class="honour-detail">{{ h.detail | markdownify | remove: '<p>' | remove: '</p>' | strip }}{% if h.detail and h.dates %}, {% endif %}{{ h.dates }}</span>{% endif %}</li>
     {% endfor %}
   </ul>
 </section>

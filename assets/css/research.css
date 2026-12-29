@@ -54,10 +54,10 @@ h3 { font-size: 1.3rem; }
 .site-footer p { margin-block: 0; }
 
 /* Homepage */
-.hero { display: grid; grid-template-columns: minmax(0, 37rem) 200px; justify-content: space-between; gap: 3rem; padding-top: 2.25rem; }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 60px; padding-top: 2.25rem; }
 .hero-copy p:last-child { margin-bottom: 0; }
 .role { margin: 0.3rem 0 0.4rem; color: var(--muted); font-size: 1.1rem; }
-.portrait { width: 200px; margin-top: 0.5rem; border: 1px solid var(--line); }
+.portrait { width: 220px; margin-top: 0.5rem; border: 1px solid var(--line); }
 .profile-links { margin: 0 0 1.1rem; color: var(--muted); }
 
 .research { padding-top: 2.75rem; }
@@ -71,12 +71,12 @@ h3 { font-size: 1.3rem; }
 
 .honours { padding-top: 3.5rem; }
 .honours h2 { margin-bottom: 1rem; }
-.honours-list { margin: 0; padding: 0; list-style: none; line-height: 1.5; }
-.honours-list li + li { margin-top: 0.8rem; }
+.honours-list { margin: 0; padding: 0; list-style: none; line-height: 1.45; }
+.honours-list li + li { margin-top: 16px; }
 .honours-list strong { font-weight: 600; }
-.honour-detail { color: var(--muted); }
+.honour-detail { display: block; margin-top: 0.15rem; color: var(--muted); font-size: 0.92rem; }
 
-.contact { padding-top: 3.5rem; }
+.contact { padding-top: 2.25rem; }
 .contact h2 { margin-bottom: 0.75rem; }
 .contact p { max-width: var(--measure); margin: 0; }
 
@@ -161,8 +161,6 @@ tbody:last-child tr:last-child > * { border-bottom: 1px solid var(--text); }
   h1 { font-size: 2rem; }
   .hero { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding-top: 1.5rem; }
   .portrait { order: -1; width: 132px; aspect-ratio: 132 / 117; margin: 0; object-fit: cover; object-position: 50% 15%; }
-  .honour-sep { display: none; }
-  .honour-detail { display: block; }
   .research { padding-top: 2.25rem; }
   .feature, .pub-entry--figure { grid-template-columns: minmax(0, 1fr); }
   .pub-entry--figure .pub-figure { width: 100%; max-width: 280px; }
