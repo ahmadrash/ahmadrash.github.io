@@ -1,0 +1,35 @@
+{% assign fig = include.figure %}
+{% if fig.table and include.context == "table" %}
+<figure class="pub-figure">
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Table {{ fig.number }}: {{ include.title | escape }}">
+    <table>
+      <thead>
+        <tr>{% for col in fig.table.columns %}<th scope="col">{{ col }}</th>{% endfor %}</tr>
+      </thead>
+      {% for group in fig.table.groups %}
+      <tbody>
+        {% if group.label %}<tr class="table-group"><th scope="rowgroup" colspan="{{ fig.table.columns | size }}">{{ group.label }}</th></tr>{% endif %}
+        {% for row in group.rows %}{% assign cells = row | split: "|" %}
+        <tr>{% for cell in cells %}{% if forloop.first %}<th scope="row">{{ cell }}</th>{% elsif cell contains "*" %}<td><strong>{{ cell | remove: "*" }}</strong></td>{% else %}<td>{{ cell }}</td>{% endif %}{% endfor %}</tr>
+        {% endfor %}
+      </tbody>
+      {% endfor %}
+    </table>
+  </div>
+  <figcaption>Table {{ fig.number }}. {{ fig.caption }} <a href="{{ fig.full | relative_url }}" data-zoom data-alt="{{ fig.alt | escape }}">Original table</a></figcaption>
+</figure>
+{% else %}
+<figure class="pub-figure">
+  <a class="figure-link" href="{{ fig.full | relative_url }}" data-zoom>
+    <img
+      src="{{ fig.thumb_2x | relative_url }}"
+      srcset="{{ fig.thumb_1x | relative_url }} {{ fig.width_1x }}w{% if fig.width_2x > fig.width_1x %}, {{ fig.thumb_2x | relative_url }} {{ fig.width_2x }}w{% endif %}{% if fig.width > fig.width_2x %}, {{ fig.full | relative_url }} {{ fig.width }}w{% endif %}"
+      sizes="{{ include.sizes }}"
+      width="{{ fig.width }}" height="{{ fig.height }}"
+      alt="{{ fig.alt | escape }}"
+      loading="lazy" decoding="async">
+    <span class="figure-hint">Enlarge</span>
+  </a>
+  <figcaption>{% unless include.context == "home" %}{% if fig.kind == "table" %}Table{% else %}Figure{% endif %} {{ fig.number }}. {% endunless %}{{ include.caption | default: fig.caption }}</figcaption>
+</figure>
+{% endif %}

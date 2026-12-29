@@ -10,7 +10,7 @@ locale                   : "en-US"
 title                    : "Ahmad Rashid"
 #title_separator          : "-"
 name                     : &name "Ahmad Rashid"
-description              : &description "Machine Learning, AI, NLP, Deep Learning"
+description              : &description "Ahmad Rashid, Staff Research Scientist at Qualcomm AI Research, working on reinforcement learning, language model alignment, and efficient machine learning."
 url                      : https://ahmadrash.github.io # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 #repository               : "academicpages/academicpages.github.io"
@@ -63,18 +63,21 @@ facebook:
   username               :
   app_id                 :
   publisher              :
-og_image                 :  # Open Graph/Twitter default site image
+og_image                 : "profile.png"
 # For specifying social profiles
 # - https://developers.google.com/structured-data/customize/social-profiles
 social:
-  type                   : # Person or Organization (defaults to Person)
-  name                   : # If the user or organization name differs from the site's name
-  links: # An array of links to social media profiles
+  type                   : Person
+  name                   : Ahmad Rashid
+  links:
+    - https://scholar.google.ca/citations?user=YPbaQkQAAAAJ&hl=en
+    - https://github.com/ahmadrash
+    - https://linkedin.com/in/ahmad-rashid-74828316
 
 
 # Analytics
 analytics:
-  provider               :  "google-universal" # false (default), "google", "google-universal", "custom"
+  provider               :  false # false (default), "google", "google-universal", "custom"
   google:
     tracking_id          :
 
@@ -83,9 +86,9 @@ analytics:
 author:
   name             : "Ahmad Rashid"
   avatar           : "profile.png"
-  bio              : "ahmadrash"
-  location         : "Canada"
-  employer         :
+  bio              : "Staff Research Scientist, Qualcomm AI Research"
+  location         : "Markham, Canada"
+  employer         : "Qualcomm AI Research"
   pubmed           : #"https://www.ncbi.nlm.nih.gov/pubmed/?term=john+snow"
   googlescholar    : "https://scholar.google.ca/citations?user=YPbaQkQAAAAJ&hl=en"
   email            :
@@ -103,14 +106,14 @@ author:
   instagram        :
   impactstory      : #"https://profiles.impactstory.org/u/xxxx-xxxx-xxxx-xxxx"
   lastfm           :
-  linkedin         :
+  linkedin         : "ahmad-rashid-74828316"
   orcid            : #"http://orcid.org/yourorcidurl"
   pinterest        :
   soundcloud       :
   stackoverflow    : # http://stackoverflow.com/users/123456/username
   steam            :
   tumblr           :
-  twitter          : "@ahmadrash"
+  twitter          :
   vine             :
   weibo            :
   xing             :
@@ -124,6 +127,16 @@ include:
   - _pages
   - files
 exclude:
+  - .rebuild-cache
+  - markdown_generator
+  - talkmap
+  - talkmap.py
+  - talkmap.ipynb
+  - CONTRIBUTING.md
+  - package.json
+  - files/paper1.pdf
+  - files/paper2.pdf
+  - files/paper3.pdf
   - "*.sublime-project"
   - "*.sublime-workspace"
   - .asset-cache
@@ -180,7 +193,7 @@ collections:
     output: false
     permalink: /:collection/:path/
   publications:
-    output: true
+    output: false
     permalink: /:collection/:path/
   portfolio:
     output: false
@@ -272,6 +285,7 @@ whitelist:
   - jekyll-sitemap
   - jekyll-gist
   - jekyll-feed
+  - jekyll-redirect-from
   - jemoji
 
 

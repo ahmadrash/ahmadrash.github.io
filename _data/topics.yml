@@ -1,0 +1,12 @@
+- slug: agents-search
+  label: Agents & Search
+- slug: alignment-decoding
+  label: Alignment & Decoding
+- slug: efficient-ml
+  label: Efficient ML
+- slug: reliability-evaluation
+  label: Reliability & Evaluation
+- slug: learning-optimization
+  label: Learning & Optimization
+- slug: nlp-generation
+  label: NLP & Generation

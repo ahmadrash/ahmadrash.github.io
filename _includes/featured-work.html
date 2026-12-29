@@ -1,0 +1,22 @@
+{% comment %}
+  Shows the three records in _data/publications.yml with the lowest home_rank.
+  Homepage text lives in each record's "home" field; the archive uses "summary".
+{% endcomment %}
+{% assign features = site.data.publications | where_exp: "p", "p.home_rank" | sort: "home_rank" %}
+<section class="research wrap" id="research" aria-labelledby="research-heading">
+  <h2 id="research-heading">Selected research</h2>
+  <p class="all-publications"><a href="{{ '/publications/' | relative_url }}">View all publications</a></p>
+  {% for pub in features limit: 3 %}
+  {% assign fig = pub.home_figure | default: pub.figure %}
+  {% capture method_url %}{% if pub.paper %}{{ pub.paper }}{% else %}{{ '/publications/' | relative_url }}#{{ pub.id }}{% endif %}{% endcapture %}
+  <article class="feature">
+    <div class="feature-copy">
+      <h3>{{ pub.home.heading }}</h3>
+      <p class="feature-meta"><a href="{{ method_url }}">{{ pub.home.method }}</a> · {% include pub-venue.html pub=pub %}</p>
+      {% for para in pub.home.text %}<p>{{ para }}</p>
+      {% endfor %}
+    </div>
+    {% if fig %}{% include pub-figure.html figure=fig caption=pub.home.caption context="home" sizes="(max-width: 860px) calc(100vw - 40px), 590px" %}{% endif %}
+  </article>
+  {% endfor %}
+</section>

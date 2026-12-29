@@ -1,0 +1,1278 @@
+- id: micro-turns
+  title: Micro-Turns for Efficient Context and State Management in Multi-Hop Retrieval Agents
+  authors:
+  - Vishnu Teja Kunde
+  - Ahmad Rashid
+  - Matthias Reisser
+  - Michael Gimelfarb
+  - Dileep Kalathil
+  - Mohammad Ghavamzadeh
+  year: 2026
+  venue: ICLR 2027
+  track: Conference
+  pub_type: conference
+  status: to-appear
+  venue_label: ICLR 2027 · To appear
+  primary_topic: agents-search
+  secondary_topic: efficient-ml
+  keywords:
+  - Agent harnesses
+  - multi-hop retrieval
+  - context management
+  order: 1
+  summary: We introduce micro-turns, short model calls that let a retrieval agent summarize, remove
+    or rank evidence without retaining the intermediate dialogue. Across 631 BrowseComp+ queries
+    and five seeds, Qwen3.5-4B with online summarization and ordered curation raised mean curated-set
+    recall from 42.8% to 50.3% while processing 24% fewer tokens than Harness-1.
+  home_rank: 1
+  home:
+    heading: Context management for multi-hop retrieval
+    method: Micro-Turns
+    text:
+    - We introduced micro-turns, brief model calls that summarize, rank or remove evidence between
+      search steps. The harness keeps the resulting state update and discards the temporary exchange.
+    - On BrowseComp+, online summarization and ordered curation raised retrieval recall from 42.8%
+      to 50.3% while processing 24% fewer tokens across all calls than Harness-1.
+    caption: The branches handle summarization and ranking. Only the updated evidence returns
+      to the main search.
+  paper: https://openreview.net/forum?id=jY4qYRHpAV
+  bibtex: /files/bib/micro-turns.bib
+  abstract: Long-running retrieval agents must continually decide what context and state to preserve,
+    compress, rank, or discard. In many harnesses, these decisions are handled by fixed programmatic
+    rules that truncate old messages, apply hand-written compression, or evict content when a
+    capacity limit is reached. We introduce micro-turns, short harness-injected model calls dedicated
+    to context and state management between main agent turns. A micro-turn branches from the current
+    trajectory, has the model perform a scoped management operation, and returns a compact state
+    update. After applying the update, the harness discards the micro-turn prompt and response
+    rather than recording them in the persistent trajectory. This makes context and state management
+    model-mediated without lengthening the main session or exposing later main turns to auxiliary
+    management exchanges. We instantiate micro-turns in a multi-hop retrieval agent built on the
+    Harness-1 retrieval framework, where they summarize retrieved chunks, resolve curated-set
+    overflow, and order curated evidence. We empirically show that across a diverse suite of retrieval
+    benchmarks with Qwen3.5-4B, micro-turns improve recall while reducing the persistent-context
+    token and attention cost of every episode, and that ordered curation further strengthens ranking
+    at a bounded, dataset-dependent comparison cost, suggesting a practical harness primitive
+    for efficient, context-heavy retrieval agents.
+  figure:
+    kind: figure
+    number: '1'
+    page: 2
+    caption: Online summarization combined with active decuration (left) or ordered curation (right).
+    alt: Two agent timelines. Both branch off after a search to summarize retrieved chunks in
+      parallel. The left timeline later branches again so the model can remove documents and restore
+      capacity. The right one branches again for sequential pairwise comparisons that return an
+      ordered set.
+    full: /images/publications/micro-turns.png
+    thumb_1x: /images/publications/micro-turns-1x.png
+    width_1x: 560
+    thumb_2x: /images/publications/micro-turns-2x.png
+    width_2x: 1120
+    width: 1917
+    height: 681
+  home_figure:
+    kind: figure
+    number: '1'
+    page: 2
+    alt: Agent timeline with two temporary branches. After a search, the model summarizes retrieved
+      chunks in parallel. Later, sequential pairwise comparisons return an ordered set to the
+      main timeline.
+    full: /images/publications/micro-turns-ordered.png
+    thumb_1x: /images/publications/micro-turns-ordered-1x.png
+    width_1x: 560
+    thumb_2x: /images/publications/micro-turns-ordered-2x.png
+    width_2x: 980
+    width: 980
+    height: 681
+- id: dualbo
+  title: 'DualBO: Diversity-Aware Candidate Generation and Semantics-Behavior Coupled Bayesian
+    Optimization for Prompt Search'
+  authors:
+  - Ruotian Wu
+  - Ahmad Rashid
+  - Syed Shariyar Murtaza
+  - Utkarsh Soni
+  - Eugene Wen
+  - Pascal Poupart
+  year: 2026
+  venue: EACL 2027
+  track: Main conference
+  pub_type: conference
+  status: to-appear
+  venue_label: EACL 2027 · To appear
+  primary_topic: learning-optimization
+  secondary_topic: agents-search
+  keywords:
+  - Bayesian optimization
+  - prompt search
+  order: 2
+  summary: We use Bayesian optimization to search for effective prompts. DualBO first generates
+    distinct rewriting strategies, then ranks candidate prompts using both their meaning and the
+    model behaviour they elicit. In our experiments, it achieved performance comparable to reflection-based
+    optimizers with fewer model calls.
+  paper: https://arxiv.org/abs/2612.02673
+  pdf: https://arxiv.org/pdf/2612.02673
+  code: https://github.com/manulife-ai/dualbo
+  bibtex: /files/bib/dualbo.bib
+  abstract: 'Black-box prompt optimization is limited by both the quality of generated candidates
+    and the reliability of candidate selection. Direct reflection-based rewriting often produces
+    similar local variants, restricting the search space available to the optimizer. Meanwhile,
+    Bayesian optimization (BO) based only on prompt behavior over a small minibatch can exhibit
+    high posterior uncertainty when observations are sparse. We present DualBO, a prompt-search
+    framework that addresses both limitations. First, staged strategy-oriented generation proposes
+    distinct rewriting strategies before instantiating them as prompt candidates, reducing average
+    pairwise F1 from 0.68 to 0.32. Second, a dual-view Gaussian Process surrogate combines task-grounded
+    correctness vectors with semantic prompt embeddings for more stable candidate selection. Experiments
+    over 10 runs on ETHOS, ARC, MMLU-Pro, and HotpotQA show that DualBO consistently outperforms
+    behavior-only and semantic-only BO and is competitive with reflection-based optimizers while
+    using substantially fewer model calls. Code for our work is available at: https://github.com/manulife-ai/dualbo.'
+  figure:
+    kind: figure
+    number: '1'
+    page: 3
+    caption: One optimization round, from strategy generation to evaluation of the selected prompt.
+    alt: Flow diagram of one optimization round. Strategy generation leads to new prompt candidates,
+      which receive behaviour and semantic embeddings. A surrogate model combines them, an acquisition
+      function picks a prompt, and the evaluated result feeds the next round.
+    full: /images/publications/dualbo.png
+    thumb_1x: /images/publications/dualbo-1x.png
+    width_1x: 560
+    thumb_2x: /images/publications/dualbo-2x.png
+    width_2x: 1120
+    width: 1815
+    height: 885
+- id: farma
+  title: Towards Cost-Effective Reward Guided Text Generation
+  authors:
+  - Ahmad Rashid
+  - Ruotian Wu
+  - Rongqi Fan
+  - Hongliang Li
+  - Agustinus Kristiadi
+  - Pascal Poupart
+  credit: Equal contribution — Ahmad Rashid and Ruotian Wu
+  year: 2025
+  venue: ICML
+  track: Conference
+  pub_type: conference
+  status: published
+  venue_label: ICML 2025
+  primary_topic: alignment-decoding
+  secondary_topic: efficient-ml
+  keywords:
+  - Inference-time alignment
+  - reward modeling
+  - efficient decoding
+  order: 3
+  summary: We introduce a reward model that scores every possible next token in one forward pass.
+    We show when earlier scoring rules can favour suboptimal continuations. In our HH dialogue
+    experiment with 2.8B reward models, generating 50 responses took 5 minutes with FaRMA and
+    31 minutes with PARGS.
+  home_rank: 3
+  home:
+    heading: Efficient reward-guided decoding
+    method: FaRMA
+    text:
+    - Scoring candidate tokens separately makes reward-guided decoding expensive. We designed
+      FaRMA to estimate the value of every possible next token in a single forward pass, so the
+      cost in reward-model calls stays constant as the candidate set grows.
+    caption: Conventional scoring evaluates candidates individually. FaRMA scores the vocabulary
+      in one call per decoding step.
+  paper: https://proceedings.mlr.press/v267/rashid25a.html
+  pdf: https://raw.githubusercontent.com/mlresearch/v267/main/assets/rashid25a/rashid25a.pdf
+  code: https://github.com/ahmadrash/FaRMA
+  bibtex: /files/bib/farma.bib
+  abstract: Reward-guided text generation (RGTG) has emerged as a viable alternative to offline
+    reinforcement learning from human feedback (RLHF). RGTG methods can align baseline language
+    models to human preferences without further training as in standard RLHF methods. However,
+    they rely on a reward model to score each candidate token generated by the language model
+    at inference, incurring significant test-time overhead. Additionally, the reward model is
+    usually only trained to score full sequences, which can lead to suboptimal choices for partial
+    sequences. In this work, we present a novel reward model architecture that is trained, using
+    a Bradley-Terry loss, to prefer the optimal expansion of a sequence with just a single call
+    to the reward model at each step of the generation process. That is, a score for all possible
+    candidate tokens is generated simultaneously, leading to efficient inference. We theoretically
+    analyze various RGTG reward models and demonstrate that prior techniques prefer sub-optimal
+    sequences compared to our method during inference. Empirically, our reward model leads to
+    significantly faster inference than other RGTG methods. It requires fewer calls to the reward
+    model and performs competitively compared to previous RGTG and offline RLHF methods. Code
+    for our work is available at https://github.com/ahmadrash/FaRMA
+  figure:
+    kind: figure
+    number: '1'
+    page: 2
+    pdf: PMLR ICML 2025 PDF
+    caption: 'Left: conventional reward-guided decoding. Right: FaRMA.'
+    alt: Side-by-side decoding diagrams. On the left, each candidate token is scored by a separate
+      reward-model call. On the right, one reward-model call scores the vocabulary.
+    source: https://proceedings.mlr.press/v267/rashid25a.html
+    credit: Extracted from the public paper PDF for this academic site.
+    reuse: Author paper figure or table from a public proceedings or arXiv PDF.
+    full: /images/publications/farma.png
+    thumb_1x: /images/publications/farma-1x.png
+    thumb_2x: /images/publications/farma-2x.png
+    width: 1494
+    height: 660
+    width_1x: 560
+    width_2x: 1120
+- id: pargs
+  title: A Critical Look At Tokenwise Reward-Guided Text Generation
+  authors:
+  - Ahmad Rashid
+  - Ruotian Wu
+  - Julia Grosse
+  - Agustinus Kristiadi
+  - Pascal Poupart
+  credit: Equal supervision — Agustinus Kristiadi and Pascal Poupart
+  year: 2025
+  venue: COLM
+  track: Conference
+  pub_type: conference
+  status: published
+  venue_label: COLM 2025
+  primary_topic: alignment-decoding
+  secondary_topic: null
+  keywords:
+  - Preference learning
+  - reward modeling
+  - inference-time alignment
+  order: 4
+  summary: Preferences over complete answers can leave the relative quality of partial answers
+    undetermined. We train a Bradley–Terry reward model directly on prefixes and show that the
+    resulting tokenwise policy is proportional to the ratio of two distinct RLHF policies.
+  home_rank: 2
+  home:
+    heading: Reward modeling for partial answers
+    method: PARGS
+    text:
+    - A reward model can rank completed answers correctly yet give no useful guidance halfway
+      through generation. We showed why this happens, trained a reward model directly on partial
+      answers and derived the corresponding tokenwise decoding policy.
+    caption: Both paths accumulate the same total reward. Only the lower path provides a signal
+      at intermediate steps.
+  paper: https://proceedings.colm.cc/paper_files/paper/2025/hash/0a0002fb9a51b715f71ff6205b2763d3-Abstract-Conference.html
+  pdf: https://proceedings.colm.cc/paper_files/paper/2025/file/0a0002fb9a51b715f71ff6205b2763d3-Paper-Conference.pdf
+  code: https://github.com/ahmadrash/PARGS
+  arxiv: https://arxiv.org/abs/2406.07780
+  openreview: https://openreview.net/forum?id=Vnw9c1YLhV
+  bibtex: /files/bib/pargs.bib
+  abstract: 'Large language models (LLMs) can be improved by aligning with human preferences through
+    fine-tuning—the so-called reinforcement learning from human feedback (RLHF). However, the
+    cost of fine-tuning an LLM is prohibitive for many users. Due to their ability to bypass LLM
+    fine-tuning, prediction-time tokenwise reward-guided text generation (RGTG) methods have recently
+    been proposed. They use a reward model trained on full sequences to score partial sequences
+    during decoding in a bid to steer the generation towards sequences with high rewards. However,
+    these methods have so far been only heuristically motivated and poorly analyzed. In this work,
+    we show that reward models trained on full sequences are not compatible with scoring partial
+    sequences. To alleviate this, we propose to train a Bradley-Terry reward model on partial
+    sequences explicitly, and autoregressively sample from the implied tokenwise policy during
+    decoding. We study the properties of this reward model and the resulting policy: we show that
+    this policy is proportional to the ratio of two distinct RLHF policies. Our simple approach
+    outperforms previous RGTG methods and performs similarly to strong offline baselines without
+    large-scale LLM fine-tuning. Code for our work is available at https://github.com/ahmadrash/PARGS'
+  figure:
+    kind: figure
+    number: '1'
+    page: 4
+    pdf: COLM 2025 camera-ready PDF
+    caption: Both paths start from the same prompt. In the upper path, the reward arrives only
+      at the end, too late to guide the earlier choices.
+    alt: Two decoding paths from the same context. The top path shows intermediate rewards of
+      zero until the final token. The bottom path shows nonzero rewards on prefixes.
+    source: https://proceedings.colm.cc/paper_files/paper/2025/hash/0a0002fb9a51b715f71ff6205b2763d3-Abstract-Conference.html
+    credit: Extracted from the public paper PDF for this academic site.
+    reuse: Author paper figure or table from a public proceedings or arXiv PDF.
+    full: /images/publications/pargs.png
+    thumb_1x: /images/publications/pargs-1x.png
+    thumb_2x: /images/publications/pargs-2x.png
+    width: 1006
+    height: 327
+    width_1x: 560
+    width_2x: 1006
+- id: preload
+  title: Preventing Arbitrarily High Confidence on Far-Away Data in Point-Estimated Discriminative
+    Neural Networks
+  authors:
+  - Ahmad Rashid
+  - Serena Hacker
+  - Guojun Zhang
+  - Agustinus Kristiadi
+  - Pascal Poupart
+  year: 2024
+  venue: AISTATS
+  track: Conference
+  pub_type: conference
+  status: published
+  venue_label: AISTATS 2024
+  primary_topic: reliability-evaluation
+  secondary_topic: null
+  keywords:
+  - Out-of-distribution confidence
+  - uncertainty
+  order: 5
+  summary: A ReLU classifier can become increasingly confident as its input moves farther from
+    the training data. We introduce PreLoad, an extra output class whose logit eventually dominates
+    those of the original classes. We prove that this construction prevents arbitrarily high confidence
+    in any original class on sufficiently distant inputs.
+  home_rank: 4
+  home:
+    heading: When does a classifier become too confident?
+    method: PreLoad
+    text:
+    - A classifier can assign near certainty to an input far outside its training distribution.
+      We showed how to give a ReLU network an additional class that takes over in this regime,
+      with a guarantee on how confidently the network can predict any of its original classes.
+  paper: https://proceedings.mlr.press/v238/rashid24a.html
+  pdf: https://proceedings.mlr.press/v238/rashid24a/rashid24a.pdf
+  code: https://github.com/serenahacker/PreLoad
+  bibtex: /files/bib/preload.bib
+  abstract: Discriminatively trained, deterministic neural networks are the de facto choice for
+    classification problems. However, even though they achieve state-of-the-art results on indomain
+    test sets, they tend to be overconfident on out-of-distribution (OOD) data. For instance,
+    ReLU networks—a popular class of neural network architectures—have been shown to almost always
+    yield high confidence predictions when the test data are far away from the training set, even
+    when they are trained with OOD data. We overcome this problem by adding a term to the output
+    of the neural network that corresponds to the logit of an extra class, that we design to dominate
+    the logits of the original classes as we move away from the training data. This technique
+    provably prevents arbitrarily high confidence on far-away test data while maintaining a simple
+    discriminative point-estimate training. Evaluation on various benchmarks demonstrates strong
+    performance against competitive baselines on both far-away and realistic OOD data.
+  figure:
+    kind: figure
+    number: '1'
+    page: 2
+    pdf: PMLR AISTATS 2024 PDF
+    caption: The lower row shows a wider region around the training data. Only PreLoad loses confidence
+      in the original classes far from both clusters.
+    alt: Six confidence maps in two rows for Standard, Outlier Exposure, and PreLoad. Standard
+      and Outlier Exposure stay dark far from the data; PreLoad fades toward the background.
+    source: https://proceedings.mlr.press/v238/rashid24a.html
+    credit: Extracted from the public paper PDF for this academic site.
+    reuse: Author paper figure or table from a public proceedings or arXiv PDF.
+    full: /images/publications/preload.png
+    thumb_1x: /images/publications/preload-1x.png
+    thumb_2x: /images/publications/preload-2x.png
+    width: 1524
+    height: 450
+    width_1x: 560
+    width_2x: 1120
+- id: citer
+  title: 'Efficient Citer: Tuning Large Language Models for Enhanced Answer Quality and Verification'
+  authors:
+  - Marzieh Tahaei
+  - Aref Jafari
+  - Ahmad Rashid
+  - David Alfonso-Hermelo
+  - Khalil Bibi
+  - Yimeng Wu
+  - Ali Ghodsi
+  - Boxing Chen
+  - Mehdi Rezagholizadeh
+  credit: Equal contribution — Marzieh Tahaei and Aref Jafari
+  year: 2024
+  venue: NAACL
+  track: Findings
+  pub_type: conference
+  status: published
+  venue_label: Findings of NAACL 2024
+  primary_topic: reliability-evaluation
+  secondary_topic: nlp-generation
+  keywords:
+  - Citation grounding
+  - answer verification
+  order: 6
+  summary: We built a dataset for training language models to cite the evidence behind their answers.
+    We compared two architectures using human judgments and the ALCE benchmark. A 3B-parameter
+    model that combines information from separately encoded passages was competitive with a 13B-parameter
+    instruction-tuned model on several measures.
+  paper: https://aclanthology.org/2024.findings-naacl.277/
+  pdf: https://aclanthology.org/2024.findings-naacl.277.pdf
+  bibtex: /files/bib/citer.bib
+  abstract: 'In recent years, there has been a growing interest in utilizing external knowledge
+    to reduce hallucinations in large language models (LLMs) and provide them with updated information.
+    Despite this improvement, a major challenge lies in the lack of explicit citations, which
+    hampers the ability to verify the information generated by these models. This paper focuses
+    on providing models with citation capabilities efficiently. By constructing a dataset of citations,
+    we train two model architectures: an FID-style FLAN-T5 model for efficient answer composition
+    and a 13B LLaMA model known for its success in instruction following after tuning. Evaluation
+    on fluency, correctness, and citation quality is conducted through human assessment and the
+    newly introduced Automatic LLMs’ Citation Evaluation (ALCE) benchmark. Results demonstrate
+    significant improvements in answer quality and efficiency, surpassing the performance of the
+    popular ChatGPT on some of the metrics. The models exhibit exceptional out-of-domain generalization
+    in both human and automatic evaluation. Notably, the FID-style FLAN-T5 model with only 3B
+    parameters performs impressively compared to the 13B LLaMA model.'
+- id: ults
+  title: Uncertainty-Guided Optimization on Large Language Model Search Trees
+  authors:
+  - Julia Grosse
+  - Ruotian Wu
+  - Ahmad Rashid
+  - Philipp Hennig
+  - Pascal Poupart
+  - Agustinus Kristiadi
+  year: 2024
+  venue: AABI
+  track: Non-archival track
+  pub_type: symposium
+  status: non-archival
+  venue_label: AABI 2024 · Non-archival track
+  primary_topic: agents-search
+  secondary_topic: alignment-decoding
+  keywords:
+  - Tree search
+  - uncertainty-guided decoding
+  order: 7
+  summary: We use uncertainty about the best continuation of a partial sequence to decide when
+    to explore another branch. The algorithm can backtrack without simulating complete sequences.
+    In our experiments, it found high-likelihood paths with fewer model evaluations.
+  paper: https://openreview.net/forum?id=qc4HwUcnUN
+  pdf: https://arxiv.org/pdf/2407.03951v1
+  code: https://github.com/juliagrosse/ults
+  bibtex: /files/bib/ults.bib
+  abstract: 'Beam search is a standard tree search algorithm when it comes to finding sequences
+    of maximum likelihood, for example, in the decoding processes of large language models. However,
+    the algorithm is myopic—it does not take the whole path from the root to a leaf into account.
+    Moreover, it is agnostic to prior knowledge available about the process: It does not consider
+    that the objective being maximized is a likelihood and thereby has specific properties like
+    boundedness in the unit interval. Taking a probabilistic approach, we define a Dirichlet prior
+    over the transition probabilities and obtain a posterior distribution over the most promising
+    paths in each iteration. These distributions are helpful to define a non-myopic Bayesian-optimization-like
+    acquisition function that allows for a more data-efficient exploration scheme than standard
+    beam search. We discuss how to select the prior and demonstrate in on- and off-model experiments
+    with large language models that the method achieves as high a likelihood as beam search with
+    much fewer node expansions, avoiding excessive (costly) LLM forward passes.'
+  arxiv: https://arxiv.org/abs/2407.03951v1
+- id: labo
+  title: 'LABO: Towards Learning Optimal Label Regularization via Bi-level Optimization'
+  authors:
+  - Peng Lu
+  - Ahmad Rashid
+  - Ivan Kobyzev
+  - Mehdi Rezagholizadeh
+  - Philippe Langlais
+  year: 2023
+  venue: ACL
+  track: Findings
+  pub_type: conference
+  status: published
+  venue_label: Findings of ACL 2023
+  primary_topic: learning-optimization
+  secondary_topic: null
+  keywords:
+  - Bilevel optimization
+  - label regularization
+  order: 8
+  summary: Standard label smoothing uses a fixed smoothing coefficient across examples. LABO uses
+    bilevel optimization to learn an individual target distribution for each example without storing
+    a teacher model or its predictions. The method improved on conventional label regularization
+    in translation and image classification.
+  paper: https://aclanthology.org/2023.findings-acl.356/
+  pdf: https://aclanthology.org/2023.findings-acl.356.pdf
+  bibtex: /files/bib/labo.bib
+  abstract: Regularization techniques are crucial to improving the generalization performance
+    and training efficiency of deep neural networks. Many deep learning algorithms rely on weight
+    decay, dropout, batch/layer normalization to converge faster and generalize. Label Smoothing
+    (LS) is another simple, versatile and efficient regularization which can be applied to various
+    supervised classification tasks. Conventional LS, however, regardless of the training instance
+    assumes that each non-target class is equally likely. In this work, we present a general framework
+    for training with label regularization, which includes conventional LS but can also model
+    instance-specific variants. Based on this formulation, we propose an efficient way of learning
+    LAbel regularization by devising a Bi-level Optimization (LABO) problem. We derive a deterministic
+    and interpretable solution of the inner loop as the optimal label smoothing without the need
+    to store the parameters or the output of a trained model. Finally, we conduct extensive experiments
+    and demonstrate our LABO consistently yields improvement over conventional label regularization
+    on various fields, including seven machine translation and three image classification tasks
+    across various neural network architectures while maintaining training efficiency.
+- id: dialog
+  title: Attribute Controlled Dialogue Prompting
+  authors:
+  - Runcheng Liu
+  - Ahmad Rashid
+  - Ivan Kobyzev
+  - Mehdi Rezagholizadeh
+  - Pascal Poupart
+  year: 2023
+  venue: ACL
+  track: Findings
+  pub_type: conference
+  status: published
+  venue_label: Findings of ACL 2023
+  primary_topic: nlp-generation
+  secondary_topic: efficient-ml
+  keywords:
+  - Controllable dialogue
+  - parameter-efficient prompt tuning
+  order: 9
+  summary: We generate a prompt for each conversation from a desired attribute, such as the speaker’s
+    persona or intent. On open-domain dialogue tasks, this approach gave us control over the response
+    with quality comparable to full fine-tuning while training only 5–6% of the model’s parameters.
+  paper: https://aclanthology.org/2023.findings-acl.150/
+  pdf: https://aclanthology.org/2023.findings-acl.150.pdf
+  bibtex: /files/bib/dialog.bib
+  abstract: Prompt-tuning has become an increasingly popular parameter-efficient method for adapting
+    large pretrained language models to downstream tasks. However, both discrete prompting and
+    continuous prompting assume fixed prompts for all data samples within a task, neglecting the
+    fact that inputs vary greatly in some tasks such as open-domain dialogue generation. In this
+    paper, we present a novel, instancespecific prompt-tuning algorithm for dialogue generation.
+    Specifically, we generate prompts based on instance-level control code, rather than the conversation
+    history, to explore their impact on controlled dialogue generation. Experiments on popular
+    open-domain dialogue datasets, evaluated on both automated metrics and human evaluation, demonstrate
+    that our method is superior to prompting baselines and comparable to fine-tuning with only
+    5%-6% of total parameters.
+  figure:
+    kind: figure
+    number: '1'
+    page: 2
+    pdf: ACL Findings 2023 PDF
+    caption: Controlled DialogPrompt conditions the frozen dialogue model on an instance-specific
+      attribute prompt, unlike static task prompts or full fine-tuning.
+    alt: Five attention diagrams compare fine-tuning, static prompt methods, and the proposed
+      instance-specific shallow and deep attribute prompts.
+    source: https://aclanthology.org/2023.findings-acl.150/
+    credit: Extracted from the public paper PDF for this academic site.
+    reuse: Author paper figure or table from a public proceedings or arXiv PDF.
+    full: /images/publications/dialog.png
+    thumb_1x: /images/publications/dialog-1x.png
+    thumb_2x: /images/publications/dialog-2x.png
+    width: 1410
+    height: 866
+    width_1x: 560
+    width_2x: 1120
+- id: swa
+  title: Improving Generalization of Pre-trained Language Models via Stochastic Weight Averaging
+  authors:
+  - Peng Lu
+  - Ivan Kobyzev
+  - Mehdi Rezagholizadeh
+  - Ahmad Rashid
+  - Ali Ghodsi
+  - Philippe Langlais
+  year: 2022
+  venue: EMNLP
+  track: Findings
+  pub_type: conference
+  status: published
+  venue_label: Findings of EMNLP 2022
+  primary_topic: learning-optimization
+  secondary_topic: null
+  keywords:
+  - Weight averaging
+  - generalization
+  order: 10
+  summary: We adapted stochastic weight averaging to language model fine-tuning. Averaging checkpoints
+    improved generalization on classification, question answering and text generation tasks without
+    increasing inference cost. For compact models, it also outperformed several methods that require
+    a larger teacher.
+  paper: https://aclanthology.org/2022.findings-emnlp.363/
+  pdf: https://aclanthology.org/2022.findings-emnlp.363.pdf
+  bibtex: /files/bib/swa.bib
+  abstract: Knowledge Distillation (KD) is a commonly used technique for improving the generalization
+    of compact Pre-trained Language Models (PLMs) on downstream tasks. However, such methods impose
+    the additional burden of training a separate teacher model for every new dataset. Alternatively,
+    one may directly work on the improvement of the optimization procedure of the compact model
+    towards better generalization. Recent works observe that the flatness of the local minimum
+    correlates well with better generalization. In this work, we adapt Stochastic Weight Averaging
+    (SWA), a method encouraging convergence to a flatter minimum, to fine-tuning PLMs. We conduct
+    extensive experiments on various NLP tasks (text classification, question answering, and generation)
+    and different model architectures and demonstrate that our adaptation improves the generalization
+    without extra computation cost. Moreover, we observe that this simple optimization technique
+    is able to outperform the state-of-the-art KD methods for compact models.
+- id: arabic
+  title: Revisiting Pre-trained Language Models and their Evaluation for Arabic Natural Language
+    Processing
+  authors:
+  - Abbas Ghaddar
+  - Yimeng Wu
+  - Sunyam Bagga
+  - Ahmad Rashid
+  - Khalil Bibi
+  - Mehdi Rezagholizadeh
+  - Chao Xing
+  - Yasheng Wang
+  - Duan Xinyu
+  - Zhefeng Wang
+  - Baoxing Huai
+  - Xin Jiang
+  - Qun Liu
+  - Philippe Langlais
+  credit: Equal contribution — Abbas Ghaddar and Yimeng Wu
+  year: 2022
+  venue: EMNLP
+  track: Main conference
+  pub_type: conference
+  status: published
+  venue_label: EMNLP 2022
+  primary_topic: nlp-generation
+  secondary_topic: reliability-evaluation
+  keywords:
+  - Arabic language modeling
+  - benchmarking
+  order: 11
+  summary: We trained Arabic language models that differ in size, architecture and how they represent
+    words and characters. We evaluated them alongside existing models under a common protocol,
+    finding gains on both the ALUE language understanding benchmark and Arabic text generation
+    tasks.
+  paper: https://aclanthology.org/2022.emnlp-main.205/
+  pdf: https://aclanthology.org/2022.emnlp-main.205.pdf
+  code: https://github.com/huawei-noah/Pretrained-Language-Model/tree/master/JABER-PyTorch
+  bibtex: /files/bib/arabic.bib
+  abstract: There is a growing body of work in recent years to develop pre-trained language models
+    (PLMs) for the Arabic language. This work addresses two major problems in existing Arabic
+    PLMs that limit the progress of the Arabic NLU and NLG fields. First, existing Arabic PLMs
+    are not well-explored and their pre-training can be improved significantly using a more methodical
+    approach. Second, there is a lack of systematic and reproducible evaluation of these models
+    in the literature. We revisit both the pre-training and evaluation of Arabic PLMs. In terms
+    of pre-training, we explore the impact of the quality of the pretraining data, the size of
+    the model and the incorporation of character-level information to Arabic PLMs. As a result,
+    we release three new Arabic BERT-style models (JABER, Char-JABER, and SABER), and two T5-style
+    models (AT5S and AT5B). In terms of evaluation, we conduct a comprehensive empirical study
+    to systematically evaluate the performance of existing state-of-the-art models on ALUE, a
+    leaderboard-powered benchmark for Arabic NLU tasks, and on a subset of Arabic generative tasks.
+    We show that our models significantly outperform existing Arabic PLMs and achieve a new state-of-the-art
+    performance on both discriminative and generative tasks.
+  figure:
+    kind: table
+    number: '5'
+    page: 7
+    pdf: EMNLP 2022 PDF
+    caption: ALUE leaderboard test results. JABER, Char-JABER, and SABER improve the average over
+      earlier Arabic BERT models; the diagnostic column remains much lower.
+    alt: Table of ALUE test scores across eight tasks plus average and diagnostic columns for
+      baseline models and the JABER, Char-JABER, and SABER models.
+    source: https://aclanthology.org/2022.emnlp-main.205/
+    credit: Extracted from the public paper PDF for this academic site.
+    reuse: Author paper figure or table from a public proceedings or arXiv PDF.
+    full: /images/publications/arabic.png
+    thumb_1x: /images/publications/arabic-1x.png
+    thumb_2x: /images/publications/arabic-2x.png
+    width: 1494
+    height: 681
+    width_1x: 560
+    width_2x: 1120
+    table:
+      columns:
+      - Model
+      - MQ2Q
+      - MDD
+      - SVREG
+      - SEC
+      - FID
+      - OOLD
+      - XNLI
+      - OHSD
+      - Avg.
+      - DIAG
+      groups:
+      - label: ALUE baselines
+        rows:
+        - mBERT|83.2|61.3|33.9|14.0|81.6|80.3|63.1|70.5|61.0|19.0
+        - Arabic-BERT|85.7|59.7|55.1|25.1|82.2|89.5|61.0|78.7|67.1|19.6
+      - label: Our private submissions of baselines
+        rows:
+        - AraBERT|89.2|58.9|56.3|24.5|85.5|88.9|67.4|76.8|68.4|23.5
+        - Arabic-BERT|89.7|59.7|58.0|26.5|84.3|89.1|67.0|80.1|69.3|19.0
+        - CAMeLBERT|89.4|61.3|69.5|30.3|85.5|90.3|56.1|80.6|70.4|11.8
+        - ARBERT|89.3|61.2|66.8|30.3|85.4|89.5|70.7|78.2|71.4|24.3
+        - MARBERT|83.3|61.9|75.9|36.0|85.3|92.1|64.3|78.9|72.2|12.3
+      - label: Ours
+        rows:
+        - JABER|93.1|64.1|70.9|31.7|85.3|91.4|73.4|79.6|73.7|24.4
+        - Char-JABER|92.0|66.1|74.5|34.7|86.0|92.3|73.1|83.5|75.3|*26.7
+        - SABER|*93.3|*66.5|*79.2|*38.8|*86.5|*93.4|*76.3|*84.1|*77.3|26.2
+- id: kronecker
+  title: Kronecker Decomposition for GPT Compression
+  authors:
+  - Ali Edalati
+  - Marzieh Tahaei
+  - Ahmad Rashid
+  - Vahid Partovi Nia
+  - James J. Clark
+  - Mehdi Rezagholizadeh
+  year: 2022
+  venue: ACL
+  track: Short papers
+  pub_type: conference
+  status: published
+  venue_label: ACL 2022 · Short paper
+  primary_topic: efficient-ml
+  secondary_topic: null
+  keywords:
+  - Structured compression
+  - intermediate-layer distillation
+  order: 12
+  summary: We compressed GPT-2 by representing large weight matrices as Kronecker products of
+    smaller matrices. A short distillation stage transfers information from the teacher’s intermediate
+    layers. At a similar parameter count, KnGPT2 outperformed DistilGPT2 on language modeling
+    and GLUE.
+  paper: https://aclanthology.org/2022.acl-short.24/
+  pdf: https://aclanthology.org/2022.acl-short.24.pdf
+  bibtex: /files/bib/kronecker.bib
+  abstract: GPT is an auto-regressive Transformer-based pre-trained language model which has attracted
+    a lot of attention in the natural language processing (NLP) domain. The success of GPT is
+    mostly attributed to its pre-training on huge amount of data and its large number of parameters.
+    Despite the superior performance of GPT, this overparameterized nature of GPT can be very
+    prohibitive for deploying this model on devices with limited computational power or memory.
+    This problem can be mitigated using model compression techniques; however, compressing GPT
+    models has not been investigated much in the literature. In this work, we use Kronecker decomposition
+    to compress the linear mappings of the GPT-2 model. Our Kronecker GPT-2 model (KnGPT2) is
+    initialized based on the Kronecker decomposed version of the GPT2 model and then is undergone
+    a very light pretraining on only a small portion of the training data with intermediate layer
+    knowledge distillation (ILKD). Finally, our KnGPT2 is fine-tuned on downstream tasks using
+    ILKD as well. We evaluate our model on both language modeling and General Language Understanding
+    Evaluation benchmark tasks and show that with more efficient pre-training and similar number
+    of parameters, our KnGPT2 outperforms the existing DistilGPT2 model significantly.
+  figure:
+    kind: table
+    number: '2'
+    page: 4
+    pdf: ACL 2022 short papers PDF
+    caption: GLUE test results for compressed GPT-2 models.
+    alt: Table of GLUE test scores for GPT-2 Small, DistilGPT2, DistilGPT2 with distillation,
+      KnGPT2, and KnGPT2 with intermediate-layer distillation.
+    source: https://aclanthology.org/2022.acl-short.24/
+    credit: Extracted from the public paper PDF for this academic site.
+    reuse: Author paper figure or table from a public proceedings or arXiv PDF.
+    full: /images/publications/kronecker.png
+    thumb_1x: /images/publications/kronecker-1x.png
+    thumb_2x: /images/publications/kronecker-2x.png
+    width: 1488
+    height: 360
+    width_1x: 560
+    width_2x: 1120
+    table:
+      columns:
+      - Model
+      - CoLA
+      - RTE
+      - MRPC
+      - SST-2
+      - MNLI
+      - QNLI
+      - QQP
+      - Average
+      groups:
+      - rows:
+        - GPT-2 Small|44.0|63.2|84.5|92.8|81.75|88.7|88.0|77.56
+        - DistilGPT2|32.4|61.9|84.3|90.8|79.55|85.4|87.3|74.52
+        - DistilGPT2 + KD|33|61.5|84.4|90.7|79.85|85.7|87.6|74.67
+        - KnGPT2|36.7|*64.4|84.5|89.0|78.45|85.6|86.5|75.02
+        - KnGPT2 + ILKD|*41.8|63.7|*86.5|*91.5|*81.6|*88.4|*88.5|*77.42
+- id: mst
+  title: Learning Functions on Multiple Sets using Multi-Set Transformers
+  authors:
+  - Kira A. Selby
+  - Ahmad Rashid
+  - Ivan Kobyzev
+  - Mehdi Rezagholizadeh
+  - Pascal Poupart
+  year: 2022
+  venue: UAI
+  track: Conference
+  pub_type: conference
+  status: published
+  venue_label: UAI 2022
+  primary_topic: learning-optimization
+  secondary_topic: null
+  keywords:
+  - Set architectures
+  - permutation invariance
+  - universal approximation
+  order: 13
+  summary: We combine attention within and across sets to learn functions that are invariant to
+    the ordering of elements within each set. We prove a universal approximation result for this
+    class of functions and apply the architecture to tasks including statistical distance estimation.
+  paper: https://proceedings.mlr.press/v180/selby22a.html
+  pdf: https://proceedings.mlr.press/v180/selby22a/selby22a.pdf
+  bibtex: /files/bib/mst.bib
+  abstract: We propose a general deep architecture for learning functions on multiple permutation-invariant
+    sets. We also show how to generalize this architecture to sets of elements of any dimension
+    by dimension equivariance. We demonstrate that our architecture is a universal approximator
+    of these functions, and show superior results to existing methods on a variety of tasks including
+    counting tasks, alignment tasks, distinguishability tasks and statistical distance measurements.
+    This last task is quite important in Machine Learning. Although our approach is quite general,
+    we demonstrate that it can generate approximate estimates of KL divergence and mutual information
+    that are more accurate than previous techniques that are specifically designed to approximate
+    those statistical distances.
+  figure:
+    kind: figure
+    number: '1'
+    page: 3
+    pdf: PMLR UAI 2022 PDF
+    caption: A Multi-Set Transformer stacks Multi-Set Attention Blocks that compute within-set
+      and cross-set attention before pooling.
+    alt: Architecture diagram of two input sets passing through attention blocks, pooling, concatenation,
+      and a decoder, with a zoomed attention block.
+    source: https://proceedings.mlr.press/v180/selby22a.html
+    credit: Extracted from the public paper PDF for this academic site.
+    reuse: Author paper figure or table from a public proceedings or arXiv PDF.
+    full: /images/publications/mst.png
+    thumb_1x: /images/publications/mst-1x.png
+    thumb_2x: /images/publications/mst-2x.png
+    width: 780
+    height: 578
+    width_1x: 560
+    width_2x: 780
+- id: nature
+  title: 'NATURE: Natural Auxiliary Text Utterances for Realistic Spoken Language Evaluation'
+  authors:
+  - David Alfonso-Hermelo
+  - Ahmad Rashid
+  - Abbas Ghaddar
+  - Philippe Langlais
+  - Mehdi Rezagholizadeh
+  year: 2021
+  venue: NeurIPS
+  track: Datasets and Benchmarks
+  pub_type: conference
+  status: published
+  venue_label: NeurIPS 2021 · Datasets and Benchmarks
+  primary_topic: reliability-evaluation
+  secondary_topic: nlp-generation
+  keywords:
+  - Robustness benchmarks
+  - spoken language understanding
+  order: 14
+  summary: We introduce meaning-preserving variations in utterances to test how well intent detection
+    and slot filling models handle everyday speech. On standard benchmarks, these variations reduced
+    accuracy by up to 40%.
+  paper: https://datasets-benchmarks-proceedings.neurips.cc/paper/2021/hash/4c56ff4ce4aaf9573aa5dff913df997a-Abstract-round2.html
+  pdf: https://arxiv.org/pdf/2111.05196.pdf
+  arxiv: https://arxiv.org/abs/2111.05196
+  bibtex: /files/bib/nature.bib
+  abstract: Slot-filling and intent detection are the backbone of conversational agents such as
+    voice assistants, and are active areas of research. Even though state-of-the-art techniques
+    on publicly available benchmarks show impressive performance, their ability to generalize
+    to realistic scenarios is yet to be demonstrated. In this work, we present NATURE, a set of
+    simple spoken-language oriented transformations, applied to the evaluation set of datasets,
+    to introduce human spoken language variations while preserving the semantics of an utterance.
+    We apply NATURE to common slot-filling and intent detection benchmarks and demonstrate that
+    simple perturbations from the standard evaluation set by NATURE can deteriorate model performance
+    significantly. Through our experiments we demonstrate that when NATURE operators are applied
+    to evaluation set of popular benchmarks the model accuracy can drop by up to 40%.
+- id: zskd
+  title: Towards Zero-Shot Knowledge Distillation for Natural Language Processing
+  authors:
+  - Ahmad Rashid
+  - Vasileios Lioutas
+  - Abbas Ghaddar
+  - Mehdi Rezagholizadeh
+  year: 2021
+  venue: EMNLP
+  track: Main conference
+  pub_type: conference
+  status: published
+  venue_label: EMNLP 2021
+  primary_topic: efficient-ml
+  secondary_topic: null
+  keywords:
+  - Data-free distillation
+  - model compression
+  order: 15
+  summary: We studied how to compress a classifier without access to its task-specific training
+    data. Using out-of-domain text and adversarial training, we distilled a model to one-thirtieth
+    of its original size while retaining 75–92% of the teacher’s accuracy or F1 score across six
+    GLUE tasks.
+  paper: https://aclanthology.org/2021.emnlp-main.526/
+  pdf: https://aclanthology.org/2021.emnlp-main.526.pdf
+  bibtex: /files/bib/zskd.bib
+  abstract: Knowledge distillation (KD) is a common knowledge transfer algorithm used for model
+    compression across a variety of deep learning based natural language processing (NLP) solutions.
+    In its regular manifestations, KD requires access to the teacher’s training data for knowledge
+    transfer to the student network. However, privacy concerns, data regulations and proprietary
+    reasons may prevent access to such data. We present, to the best of our knowledge, the first
+    work on Zero-shot Knowledge Distillation for NLP, where the student learns from the much larger
+    teacher without any task specific data. Our solution combines out-ofdomain data and adversarial
+    training to learn the teacher’s output distribution. We investigate six tasks from the GLUE
+    benchmark and demonstrate that we can achieve between 75% and 92% of the teacher’s classification
+    score (accuracy or F1) while compressing the model 30 times.
+  figure:
+    kind: figure
+    number: '1'
+    page: 3
+    pdf: EMNLP 2021 PDF
+    caption: The zero-shot distillation pipeline.
+    alt: 'Three-stage diagram: train the teacher, train a generator adversarially, then train
+      the student with generated and out-of-domain data.'
+    source: https://aclanthology.org/2021.emnlp-main.526/
+    credit: Extracted from the public paper PDF for this academic site.
+    reuse: Author paper figure or table from a public proceedings or arXiv PDF.
+    full: /images/publications/zskd.png
+    thumb_1x: /images/publications/zskd-1x.png
+    thumb_2x: /images/publications/zskd-2x.png
+    width: 1070
+    height: 768
+    width_1x: 560
+    width_2x: 1070
+- id: rwkd
+  title: 'RW-KD: Sample-wise Loss Terms Re-Weighting for Knowledge Distillation'
+  authors:
+  - Peng Lu
+  - Abbas Ghaddar
+  - Ahmad Rashid
+  - Mehdi Rezagholizadeh
+  - Ali Ghodsi
+  - Philippe Langlais
+  year: 2021
+  venue: EMNLP
+  track: Findings
+  pub_type: conference
+  status: published
+  venue_label: Findings of EMNLP 2021
+  primary_topic: efficient-ml
+  secondary_topic: learning-optimization
+  keywords:
+  - Distillation
+  - meta-learning
+  - loss weighting
+  order: 16
+  summary: A teacher’s predictions may be more useful for some examples than others. We train
+    a meta-learner alongside the student to decide how much weight each example should give to
+    the teacher and the ground-truth label. This improved on competing weighting strategies across
+    seven GLUE datasets.
+  paper: https://aclanthology.org/2021.findings-emnlp.270/
+  pdf: https://aclanthology.org/2021.findings-emnlp.270.pdf
+  bibtex: /files/bib/rwkd.bib
+  abstract: Knowledge Distillation (KD) is extensively used in Natural Language Processing to
+    compress the pre-training and task-specific finetuning phases of large neural language models.
+    A student model is trained to minimize a convex combination of the prediction loss over the
+    labels and another over the teacher output. However, most existing works either fix the interpolating
+    weight between the two losses apriori or vary the weight using heuristics. In this work, we
+    propose a novel samplewise loss weighting method, RW-KD. A metalearner, simultaneously trained
+    with the student, adaptively re-weights the two losses for each sample. We demonstrate, on
+    7 datasets of the GLUE benchmark, that RW-KD outperforms other loss re-weighting methods for
+    KD.
+- id: matekd
+  title: 'MATE-KD: Masked Adversarial TExt, a Companion to Knowledge Distillation'
+  authors:
+  - Ahmad Rashid
+  - Vasileios Lioutas
+  - Mehdi Rezagholizadeh
+  credit: Equal contribution — Ahmad Rashid and Vasileios Lioutas
+  year: 2021
+  venue: ACL-IJCNLP
+  track: Main conference
+  pub_type: conference
+  status: published
+  venue_label: ACL-IJCNLP 2021
+  primary_topic: efficient-ml
+  secondary_topic: learning-optimization
+  keywords:
+  - Distillation
+  - adversarial example generation
+  order: 17
+  summary: We trained a generator to find small changes to a sentence that expose disagreements
+    between a teacher and its student. The student then learns from both the original and perturbed
+    sentences. On the GLUE test set, our six-layer RoBERTa model outperformed BERT-large.
+  paper: https://aclanthology.org/2021.acl-long.86/
+  pdf: https://aclanthology.org/2021.acl-long.86.pdf
+  bibtex: /files/bib/matekd.bib
+  abstract: The advent of large pre-trained language models has given rise to rapid progress in
+    the field of Natural Language Processing (NLP). While the performance of these models on standard
+    benchmarks has scaled with size, compression techniques such as knowledge distillation have
+    been key in making them practical. We present MATE-KD, a novel textbased adversarial training
+    algorithm which improves the performance of knowledge distillation. MATE-KD first trains a
+    masked language model-based generator to perturb text by maximizing the divergence between
+    teacher and student logits. Then using knowledge distillation a student is trained on both
+    the original and the perturbed training samples. We evaluate our algorithm, using BERT-based
+    models, on the GLUE benchmark and demonstrate that MATE-KD outperforms competitive adversarial
+    learning and data augmentation baselines. On the GLUE test set our 6 layer RoBERTa based model
+    outperforms BERTLARGE.
+  figure:
+    kind: figure
+    number: '1'
+    page: 3
+    pdf: ACL-IJCNLP 2021 PDF
+    caption: Generator and student training steps in MATE-KD.
+    alt: 'Two-phase diagram: a maximization step trains the generator, and a minimization step
+      trains the student with knowledge distillation and adversarial examples.'
+    source: https://aclanthology.org/2021.acl-long.86/
+    credit: Extracted from the public paper PDF for this academic site.
+    reuse: Author paper figure or table from a public proceedings or arXiv PDF.
+    full: /images/publications/matekd.png
+    thumb_1x: /images/publications/matekd-1x.png
+    thumb_2x: /images/publications/matekd-2x.png
+    width: 705
+    height: 855
+    width_1x: 560
+    width_2x: 705
+- id: ner
+  title: Context-aware Adversarial Training for Name Regularity Bias in Named Entity Recognition
+  authors:
+  - Abbas Ghaddar
+  - Philippe Langlais
+  - Ahmad Rashid
+  - Mehdi Rezagholizadeh
+  year: 2021
+  venue: TACL
+  track: Journal
+  pub_type: journal
+  status: published
+  venue_label: TACL 2021
+  primary_topic: reliability-evaluation
+  secondary_topic: nlp-generation
+  keywords:
+  - Contextual robustness
+  - entity recognition
+  order: 18
+  summary: A familiar name can mislead an entity recognizer when the surrounding sentence points
+    to a different entity type. We built a benchmark to isolate this bias and trained models with
+    adversarial perturbations to entity mentions, improving their ability to use contextual clues.
+  paper: https://aclanthology.org/2021.tacl-1.36/
+  pdf: https://aclanthology.org/2021.tacl-1.36.pdf
+  bibtex: /files/bib/ner.bib
+  abstract: In this work, we examine the ability of NER models to use contextual information when
+    predicting the type of an ambiguous entity. We introduce NRB, a new testbed carefully designed
+    to diagnose Name Regularity Bias of NER models. Our results indicate that all stateof-the-art
+    models we tested show such a bias; BERT fine-tuned models significantly outperforming feature-based
+    (LSTM-CRF) ones on NRB, despite having comparable (sometimes lower) performance on standard
+    benchmarks. To mitigate this bias, we propose a novel model-agnostic training method that
+    adds learnable adversarial noise to some entity mentions, thus enforcing models to focus more
+    strongly on the contextual signal, leading to significant gains on NRB. Combining it with
+    two other training strategies, data augmentation and parameter freezing, leads to further
+    gains.
+  figure:
+    kind: figure
+    number: '1'
+    page: 2
+    pdf: TACL 2021 PDF
+    caption: Wikipedia titles can make an entity look like a person, place, or organization even
+      when the surrounding sentence supports a different type.
+    alt: Four Wikipedia title and sentence pairs in which the highlighted entity name conflicts
+      with the contextual evidence for its type.
+    source: https://aclanthology.org/2021.tacl-1.36/
+    credit: Extracted from the public paper PDF for this academic site.
+    reuse: Author paper figure or table from a public proceedings or arXiv PDF.
+    full: /images/publications/ner.png
+    thumb_1x: /images/publications/ner-1x.png
+    thumb_2x: /images/publications/ner-2x.png
+    width: 884
+    height: 704
+    width_1x: 560
+    width_2x: 884
+- id: embed
+  title: Improving Word Embedding Factorization for Compression Using Distilled Nonlinear Neural
+    Decomposition
+  authors:
+  - Vasileios Lioutas
+  - Ahmad Rashid
+  - Krtin Kumar
+  - Md. Akmal Haidar
+  - Mehdi Rezagholizadeh
+  year: 2020
+  venue: EMNLP
+  track: Findings
+  pub_type: conference
+  status: published
+  venue_label: Findings of EMNLP 2020
+  primary_topic: efficient-ml
+  secondary_topic: null
+  keywords:
+  - Embedding compression
+  - nonlinear factorization
+  order: 19
+  summary: In many language models, a single large matrix serves both as the input embedding and
+    the output projection. We compressed this matrix using a nonlinear factorization trained through
+    distillation. The method improved translation quality and lowered language modeling perplexity
+    relative to the compression baselines we evaluated.
+  paper: https://aclanthology.org/2020.findings-emnlp.250/
+  pdf: https://aclanthology.org/2020.findings-emnlp.250.pdf
+  bibtex: /files/bib/embed.bib
+  abstract: Word-embeddings are vital components of Natural Language Processing (NLP) models and
+    have been extensively explored. However, they consume a lot of memory which poses a challenge
+    for edge deployment. Embedding matrices, typically, contain most of the parameters for language
+    models and about a third for machine translation systems. In this paper, we propose Distilled
+    Embedding, an (input/output) embedding compression method based on low-rank matrix decomposition
+    and knowledge distillation. First, we initialize the weights of our decomposed matrices by
+    learning to reconstruct the full pre-trained wordembedding and then fine-tune end-to-end,
+    employing knowledge distillation on the factorized embedding. We conduct extensive experiments
+    with various compression rates on machine translation and language modeling, using different
+    data-sets with a shared wordembedding matrix for both embedding and vocabulary projection
+    matrices. We show that the proposed technique is simple to replicate, with one fixed parameter
+    controlling compression size, has higher BLEU score on translation and lower perplexity on
+    language modeling compared to complex, difficult to tune state-of-theart methods.
+  figure:
+    kind: figure
+    number: '1'
+    page: 3
+    pdf: EMNLP Findings 2020 PDF
+    caption: 'Two-stage training: reconstruction, then fine-tuning with distillation.'
+    alt: Diagram of funneling decomposition of a shared embedding matrix, followed by transformer
+      fine-tuning with reconstruction and cross-entropy losses.
+    source: https://aclanthology.org/2020.findings-emnlp.250/
+    credit: Extracted from the public paper PDF for this academic site.
+    reuse: Author paper figure or table from a public proceedings or arXiv PDF.
+    full: /images/publications/embed.png
+    thumb_1x: /images/publications/embed-1x.png
+    thumb_2x: /images/publications/embed-2x.png
+    width: 1404
+    height: 646
+    width_1x: 560
+    width_2x: 1120
+- id: umt
+  title: From Unsupervised Machine Translation to Adversarial Text Generation
+  authors:
+  - Ahmad Rashid
+  - Alan Do-Omri
+  - Md. Akmal Haidar
+  - Qun Liu
+  - Mehdi Rezagholizadeh
+  year: 2020
+  venue: ICASSP
+  track: Conference
+  pub_type: conference
+  status: published
+  venue_label: ICASSP 2020
+  primary_topic: nlp-generation
+  secondary_topic: null
+  keywords:
+  - Unsupervised translation
+  - bilingual generation
+  order: 20
+  summary: We used the shared representation learned by an unsupervised translation system to
+    train a bilingual text generator on monolingual data. The same generator produced sentences
+    in either language with roughly half the parameters of the monolingual baselines.
+  paper: https://doi.org/10.1109/ICASSP40776.2020.9053236
+  pdf: https://arxiv.org/pdf/2011.05449.pdf
+  arxiv: https://arxiv.org/abs/2011.05449
+  bibtex: /files/bib/umt.bib
+  abstract: We present a self-attention based bilingual adversarial text generator (B-GAN) which
+    can learn to generate text from the encoder representation of an unsupervised neural machine
+    translation system. B-GAN is able to generate a distributed latent space representation which
+    can be paired with an attention based decoder to generate fluent sentences. When trained on
+    an encoder shared between two languages and paired with the appropriate decoder, it can generate
+    sentences in either language. B-GAN is trained using a combination of reconstruction loss
+    for auto-encoder, a cross domain loss for translation and a GAN based adversarial loss for
+    text generation. We demonstrate that B-GAN, trained on monolingual corpora only using multiple
+    losses, generates more fluent sentences compared to monolingual baselines while effectively
+    using half the number of parameters.
+  figure:
+    kind: figure
+    number: '2'
+    page: 2
+    pdf: author arXiv:2011.05449 PDF
+    caption: B-GAN trains a shared encoder-decoder with reconstruction and translation losses,
+      and a generator-discriminator pair for text generation.
+    alt: Block diagram of an encoder-decoder autoencoder above a generator and discriminator,
+      with reconstruction, translation, and adversarial losses.
+    source: https://arxiv.org/abs/2011.05449
+    credit: Extracted from the public paper PDF for this academic site.
+    reuse: Author paper figure or table from a public proceedings or arXiv PDF.
+    full: /images/publications/umt.png
+    thumb_1x: /images/publications/umt-1x.png
+    thumb_2x: /images/publications/umt-2x.png
+    width: 780
+    height: 409
+    width_1x: 560
+    width_2x: 780
+- id: softgan
+  title: Latent Code and Text-based Generative Adversarial Networks for Soft-text Generation
+  authors:
+  - Md. Akmal Haidar
+  - Mehdi Rezagholizadeh
+  - Alan Do-Omri
+  - Ahmad Rashid
+  year: 2019
+  venue: NAACL
+  track: Main conference
+  pub_type: conference
+  status: published
+  venue_label: NAACL 2019
+  primary_topic: nlp-generation
+  secondary_topic: null
+  keywords:
+  - Adversarial text generation
+  - continuous representations
+  order: 21
+  summary: Discrete word choices make it difficult to train text generators with adversarial feedback.
+    We used an autoencoder to represent sentences as continuous sequences and tested what a discriminator
+    could learn from these sequences, their latent codes, or both.
+  paper: https://aclanthology.org/N19-1234/
+  pdf: https://aclanthology.org/N19-1234.pdf
+  bibtex: /files/bib/softgan.bib
+  abstract: Text generation with generative adversarial networks (GANs) can be divided into the
+    textbased and code-based categories according to the type of signals used for discrimination.
+    In this work, we introduce a novel text-based approach called Soft-GAN to effectively exploit
+    GAN setup for text generation. We demonstrate how autoencoders (AEs) can be used for providing
+    a continuous representation of sentences, which we will refer to as softtext. This soft representation
+    will be used in GAN discrimination to synthesize similar softtexts. We also propose hybrid
+    latent code and text-based GAN (LATEXT-GAN ) approaches with one or more discriminators, in
+    which a combination of the latent code and the softtext is used for GAN discriminations. We
+    perform a number of subjective and objective experiments on two well-known datasets (SNLI
+    and Image COCO) to validate our techniques. We discuss the results using several evaluation
+    metrics and show that the proposed techniques outperform the traditional GAN-based text-generation
+    methods.
+  figure:
+    kind: figure
+    number: '1'
+    page: 4
+    pdf: NAACL 2019 PDF
+    caption: Soft-GAN discriminates continuous sentence codes. LATEXT-GAN variants add a latent-code
+      discriminator, with one or two discriminators.
+    alt: Four architecture diagrams for Soft-GAN and three LATEXT-GAN variants, each showing encoders,
+      decoders, generators, and discriminators.
+    source: https://aclanthology.org/N19-1234/
+    credit: Extracted from the public paper PDF for this academic site.
+    reuse: Author paper figure or table from a public proceedings or arXiv PDF.
+    full: /images/publications/softgan.png
+    thumb_1x: /images/publications/softgan-1x.png
+    thumb_2x: /images/publications/softgan-2x.png
+    width: 1409
+    height: 444
+    width_1x: 560
+    width_2x: 1120
+- id: bilingual
+  title: 'Bilingual-GAN: A Step Towards Parallel Text Generation'
+  authors:
+  - Ahmad Rashid
+  - Alan Do-Omri
+  - Md. Akmal Haidar
+  - Qun Liu
+  - Mehdi Rezagholizadeh
+  year: 2019
+  venue: Methods for Optimizing and Evaluating Neural Language Generation
+  track: Workshop
+  pub_type: workshop
+  status: published
+  venue_label: NeuralGen at NAACL 2019 · Best Paper Award
+  distinction: Best paper award, NeuralGen workshop at NAACL 2019
+  primary_topic: nlp-generation
+  secondary_topic: null
+  keywords:
+  - Parallel text generation
+  - shared latent spaces
+  order: 22
+  summary: We trained a generator to sample from a representation shared by English and French.
+    Decoding the same sample in both languages produces a pair of sentences with a common underlying
+    meaning. We evaluated this approach on Europarl and Multi30k.
+  paper: https://aclanthology.org/W19-2307/
+  pdf: https://aclanthology.org/W19-2307.pdf
+  bibtex: /files/bib/bilingual.bib
+  abstract: Latent space based GAN methods and attention based sequence to sequence models have
+    achieved impressive results in text generation and unsupervised machine translation respectively.
+    Leveraging the two domains, we propose an adversarial latent space based model capable of
+    generating parallel sentences in two languages concurrently and translating bidirectionally.
+    The bilingual generation goal is achieved by sampling from the latent space that is shared
+    between both languages. First two denoising autoencoders are trained, with shared encoders
+    and back-translation to enforce a shared latent state between the two languages. The decoder
+    is shared for the two translation directions. Next, a GAN is trained to generate synthetic
+    ‘code’ mimicking the languages’ shared latent space. This code is then fed into the decoder
+    to generate text in either language. We perform our experiments on Europarl and Multi30k datasets,
+    on the English-French language pair, and document our performance using both supervised and
+    unsupervised machine translation.
+  figure:
+    kind: figure
+    number: '1'
+    page: 2
+    pdf: NeuralGen workshop PDF
+    caption: Two language autoencoders share one latent space.
+    alt: Diagram of two unsupervised translation autoencoders sharing a latent space, connected
+      to a neural text-generation unit with a generator and discriminator.
+    source: https://aclanthology.org/W19-2307/
+    credit: Extracted from the public paper PDF for this academic site.
+    reuse: Author paper figure or table from a public proceedings or arXiv PDF.
+    full: /images/publications/bilingual.png
+    thumb_1x: /images/publications/bilingual-1x.png
+    thumb_2x: /images/publications/bilingual-2x.png
+    width: 696
+    height: 420
+    width_1x: 560
+    width_2x: 696

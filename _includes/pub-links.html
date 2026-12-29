@@ -1,0 +1,15 @@
+<div class="pub-actions">
+  <ul>
+    {% if include.pub.pdf %}<li><a href="{{ include.pub.pdf }}">PDF</a></li>{% endif %}
+    {% if include.pub.code %}<li><a href="{{ include.pub.code }}">Code</a></li>{% endif %}
+    {% if include.pub.arxiv and include.pub.arxiv != include.pub.paper %}<li><a href="{{ include.pub.arxiv }}">arXiv</a></li>{% endif %}
+    {% if include.pub.openreview and include.pub.openreview != include.pub.paper %}<li><a href="{{ include.pub.openreview }}">OpenReview</a></li>{% endif %}
+    {% if include.pub.bibtex %}<li><a href="{{ include.pub.bibtex | relative_url }}">BibTeX</a></li>{% endif %}
+  </ul>
+  {% if include.pub.abstract %}
+  <details>
+    <summary>Abstract</summary>
+    <p>{{ include.pub.abstract }}</p>
+  </details>
+  {% endif %}
+</div>

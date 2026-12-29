@@ -11,3 +11,16 @@ comments:
 
 sass:
   style: expanded
+
+# Local preview on this machine cannot install jekyll-gist under system Ruby 2.6.
+# Production GitHub Pages still uses the plugin list in _config.yml.
+plugins:
+  - jekyll-paginate
+  - jekyll-sitemap
+  - jekyll-feed
+  - jekyll-redirect-from
+whitelist:
+  - jekyll-paginate
+  - jekyll-sitemap
+  - jekyll-feed
+  - jekyll-redirect-from
