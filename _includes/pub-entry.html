@@ -1,7 +1,7 @@
 {% assign p = include.pub %}
 <article class="pub-entry{% if p.figure %} pub-entry--figure{% endif %}" id="{{ p.id }}" data-topics="{{ p.primary_topic }}{% if p.secondary_topic %} {{ p.secondary_topic }}{% endif %}">
   <div class="pub-copy">
-    <h3>{% if p.paper %}<a href="{{ p.paper }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</h3>
+    <h3>{% if p.paper %}<a href="{{ p.paper }}" data-goatcounter-click="paper-{{ p.id }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</h3>
     {% if p.authors.size > 0 %}<p class="pub-authors">{% include pub-authors.html authors=p.authors %}</p>{% endif %}
     {% if p.credit %}<p class="pub-credit">{{ p.credit }}</p>{% endif %}
     <p class="pub-venue">{% include pub-venue.html pub=p %}</p>

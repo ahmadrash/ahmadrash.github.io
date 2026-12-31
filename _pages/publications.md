@@ -12,16 +12,16 @@ figures_js: true
 
 <section class="page-intro wrap">
   <h1>Publications</h1>
-  <a class="scholar-link" href="https://scholar.google.ca/citations?user=YPbaQkQAAAAJ&amp;hl=en">Google Scholar <span aria-hidden="true">↗</span></a>
+  <a class="scholar-link" href="https://scholar.google.ca/citations?user=YPbaQkQAAAAJ&amp;hl=en" data-goatcounter-click="profile-scholar">Google Scholar <span aria-hidden="true">↗</span></a>
 </section>
 
 <section class="archive wrap" data-publications>
   <div class="filters">
     <div class="filter-row" role="group" aria-label="Filter by topic">
-      <button type="button" data-filter="all" aria-pressed="true">All <span class="filter-count">({{ pubs.size }})</span></button>
+      <button type="button" data-filter="all" data-goatcounter-click="filter-all" aria-pressed="true">All <span class="filter-count">({{ pubs.size }})</span></button>
       {% for t in site.data.topics %}
       {% assign n = 0 %}{% for p in pubs %}{% if p.primary_topic == t.slug or p.secondary_topic == t.slug %}{% assign n = n | plus: 1 %}{% endif %}{% endfor %}
-      {% if n > 0 %}<button type="button" data-filter="{{ t.slug }}" aria-pressed="false">{{ t.label }} <span class="filter-count">({{ n }})</span></button>{% endif %}
+      {% if n > 0 %}<button type="button" data-filter="{{ t.slug }}" data-goatcounter-click="filter-{{ t.slug }}" aria-pressed="false">{{ t.label }} <span class="filter-count">({{ n }})</span></button>{% endif %}
       {% endfor %}
     </div>
     <p class="result-count" data-count aria-live="polite"></p>

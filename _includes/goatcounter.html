@@ -1,0 +1,8 @@
+{% comment %}
+  GoatCounter page views and click events. Production only, so local previews are not counted.
+  The script records each page view once. Click events use data-goatcounter-click and a fixed name.
+{% endcomment %}
+{% if jekyll.environment == "production" %}
+<script data-goatcounter="https://ahmadrash.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.js"></script>
+{% endif %}

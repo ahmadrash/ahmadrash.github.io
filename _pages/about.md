@@ -13,7 +13,7 @@ redirect_from:
   <div class="hero-copy">
     <h1>Ahmad Rashid</h1>
     <p class="role">Staff Research Scientist at Qualcomm AI Research</p>
-    <p class="profile-links"><a href="https://scholar.google.ca/citations?user=YPbaQkQAAAAJ&amp;hl=en">Google Scholar</a> · <a href="https://github.com/ahmadrash">GitHub</a> · <a href="https://linkedin.com/in/ahmad-rashid-74828316">LinkedIn</a></p>
+    <p class="profile-links"><a href="https://scholar.google.ca/citations?user=YPbaQkQAAAAJ&amp;hl=en" data-goatcounter-click="profile-scholar">Google Scholar</a> · <a href="https://github.com/ahmadrash" data-goatcounter-click="profile-github">GitHub</a> · <a href="https://linkedin.com/in/ahmad-rashid-74828316" data-goatcounter-click="profile-linkedin">LinkedIn</a></p>
     <p>I am an AI researcher and engineer with nearly a decade of experience across industry and academia. My work is motivated by the goal of developing AI systems that help people solve complex, real-world problems.</p>
     <p>My research interests lie at the intersection of reinforcement learning, language model alignment, and efficient machine learning. I am particularly interested in designing learning and inference algorithms that improve the reasoning and decision-making capabilities of language models under computational constraints. At Qualcomm AI Research, my current work focuses on training multi-turn agents for edge devices, learning agent harnesses, and long-horizon credit assignment.</p>
     <p>I completed my PhD in Computer Science at the University of Waterloo under the supervision of Professor <a href="https://cs.uwaterloo.ca/~ppoupart/">Pascal Poupart</a> and was affiliated with the Vector Institute. My <a href="https://hdl.handle.net/10012/23136">doctoral research</a> focused on efficient inference-time control and alignment, including the analysis and design of reward-guided decoding algorithms and methods for mitigating overconfidence in neural networks under distribution shift.</p>
@@ -28,5 +28,5 @@ redirect_from:
 
 <section class="contact wrap" id="contact" aria-labelledby="contact-heading">
   <h2 id="contact-heading">Contact</h2>
-  <p>For research collaborations and speaking invitations, <a href="https://linkedin.com/in/ahmad-rashid-74828316">contact me on LinkedIn</a>.</p>
+  <p>For research collaborations and speaking invitations, <a href="https://linkedin.com/in/ahmad-rashid-74828316" data-goatcounter-click="contact-linkedin">contact me on LinkedIn</a>.</p>
 </section>
